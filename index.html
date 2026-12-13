@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silver Guide — Free Everyday Tools & Guides</title>
+  <meta name="description" content="Silver Guide official hub for free everyday web apps, practical guides, and YouTube resources." />
+  <style>
+    :root {
+      --bg: #f6f7f6;
+      --surface: #ffffff;
+      --border: #e3e7e4;
+      --border-strong: #cdd4cf;
+      --ink: #1b221e;
+      --muted: #5c6660;
+      --subtle: #7c8680;
+      --accent: #1f4e3d;
+      --accent-hover: #163b2e;
+      --accent-soft: #eef4f1;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(20, 30, 25, 0.04), 0 6px 20px rgba(20, 30, 25, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      flex: 1;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-handle {
+      font-size: 13px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4.5vw, 31px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    /* Section labels */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Project cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .tag-muted {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      list-style: none;
+    }
+
+    .highlights li {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
+    /* Channel & upcoming cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mini-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .mini-card.muted-card {
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 20px 16px 40px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand-mark" href="./">
+        <span class="brand-badge">SG</span>
+        <span>
+          <span class="brand-name">Silver Guide</span>
+          <span class="brand-handle"> · @SilverGuideHub</span>
+        </span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-ko" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" id="btn-en" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="hero-eyebrow" id="hero-eyebrow">Official Hub</span>
+      <h1 id="hero-title"></h1>
+      <p id="hero-desc"></p>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <div class="section-head">
+        <span class="section-title" id="projects-heading"></span>
+        <span class="section-count" id="projects-count"></span>
+      </div>
+      <div class="project-list" id="project-list"></div>
+    </section>
+
+    <section class="grid-2" aria-label="Channel and upcoming">
+      <div class="mini-card">
+        <div>
+          <h3 id="yt-title"></h3>
+          <p id="yt-desc"></p>
+        </div>
+        <a class="text-link" id="yt-link" href="https://www.youtube.com/@SilverGuideHub" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <div class="mini-card muted-card">
+        <div>
+          <h3 id="next-title"></h3>
+          <p id="next-desc"></p>
+        </div>
+        <span class="tag-muted" id="next-note"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-text"></footer>
+
+  <script>
+    // =========================================================================
+    // Add future Silver Guide apps & resources to this PROJECTS array.
+    // Every entry automatically renders in Korean or English.
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: "weekly-meal-app",
+        status: { ko: "무료 웹앱 · v3.3", en: "Free Web App · v3.3" },
+        meta: { ko: "설치·회원가입 없음", en: "No Download · No Sign-Up" },
+        title: {
+          ko: "7일 집밥 식단 & 장보기 앱",
+          en: "Free 7-Day Home Meal Planner"
+        },
+        desc: {
+          ko: "냉장고에 남은 재료와 끼니 구성(저녁만 · 점심=전날 저녁 활용)에 맞춰 7일 식단표와 카테고리별 장보기 리스트를 한 번에 만들어 주는 무료 웹앱입니다.",
+          en: "Plan a calm 7-day dinner & leftover-lunch menu from ingredients already in your fridge, with an automatic category-sorted grocery list."
+        },
+        highlights: {
+          ko: ["저녁만 / 전날 저녁 활용", "냉장고 재료 우선 추천", "카테고리별 장보기 · 복사/인쇄", "기본 1개월치 무료"],
+          en: ["Dinner Only / Leftover Lunch", "Use Fridge Ingredients", "Category Grocery List", "1-Month Free Built-In"]
+        },
+        primary: {
+          label: { ko: "무료 웹앱 바로 열기", en: "Open Free Web App" },
+          url: "https://silvershinepark-rgb.github.io/weekly-meal-app/"
+        },
+        secondary: {
+          label: { ko: "상세 사용법 영상 보기 (3분)", en: "Watch Walkthrough (3 min)" },
+          url: {
+            ko: "https://youtu.be/Pyfxmkel8eY",
+            en: "https://youtu.be/9aBk_G2OGfU"
+          }
+        }
+      }
+    ];
+
+    const COPY = {
+      ko: {
+        docTitle: "Silver Guide — 무료 일상 도구 & 가이드 모음",
+        eyebrow: "Silver Guide 공식 도구 모음",
+        heroTitle: "일상을 가볍게 만드는 무료 도구와 가이드",
+        heroDesc: "설치나 회원가입 없이 브라우저에서 바로 쓸 수 있는 Silver Guide의 모든 웹앱과 사용법 영상을 한곳에 모아 두었습니다.",
+        projectsHeading: "바로 쓸 수 있는 도구",
+        projectsCount: (n) => `총 ${n}개 공개 중`,
+        ytTitle: "Silver Guide 유튜브 채널",
+        ytDesc: "새로운 도구와 매달 추가되는 업데이트는 유튜브 채널에서 가장 먼저 공개됩니다. 구독과 알림을 켜 두시면 놓치지 않고 받아보실 수 있어요.",
+        ytLink: "유튜브 채널 바로가기 →",
+        nextTitle: "다음 도구를 준비하고 있어요",
+        nextDesc: "앞으로 만들어지는 생활·건강·생산성 도구들도 이 페이지에 차례대로 추가됩니다.",
+        nextNote: "이 주소를 북마크해 두시면 새 도구를 바로 확인하실 수 있습니다.",
+        footer: "Silver Guide · 모든 웹앱은 개인정보 수집 없이 내 기기에서만 안전하게 동작합니다."
+      },
+      en: {
+        docTitle: "Silver Guide — Free Everyday Tools & Guides",
+        eyebrow: "Silver Guide Official Hub",
+        heroTitle: "Simple, Free Everyday Tools & Guides",
+        heroDesc: "All web apps, checklists, and walkthrough videos from Silver Guide in one place — free to use in your browser with no download or sign-up.",
+        projectsHeading: "Available Tools",
+        projectsCount: (n) => `${n} live`,
+        ytTitle: "Silver Guide on YouTube",
+        ytDesc: "New tools and monthly updates are released first on our YouTube channel. Subscribe and turn on notifications to get every release.",
+        ytLink: "Visit YouTube Channel →",
+        nextTitle: "More Tools Coming Soon",
+        nextDesc: "Future everyday tools, guides, and projects from Silver Guide will be added right here as they launch.",
+        nextNote: "Bookmark this page to see every new release in one place.",
+        footer: "Silver Guide · Free browser-based tools designed to keep your data private on your own device."
+      }
+    };
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "ko" || q === "en") return q;
+      try {
+        const saved = localStorage.getItem("silver_guide_hub_lang");
+        if (saved === "ko" || saved === "en") return saved;
+      } catch (_) {}
+      const nav = (navigator.language || "en").toLowerCase();
+      return nav.startsWith("ko") ? "ko" : "en";
+    }
+
+    function render(lang) {
+      const t = COPY[lang] || COPY.en;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+
+      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.getElementById("hero-eyebrow").textContent = t.eyebrow;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("projects-heading").textContent = t.projectsHeading;
+      document.getElementById("projects-count").textContent = t.projectsCount(PROJECTS.length);
+      document.getElementById("yt-title").textContent = t.ytTitle;
+      document.getElementById("yt-desc").textContent = t.ytDesc;
+      document.getElementById("yt-link").textContent = t.ytLink;
+      document.getElementById("next-title").textContent = t.nextTitle;
+      document.getElementById("next-desc").textContent = t.nextDesc;
+      document.getElementById("next-note").textContent = t.nextNote;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      const listEl = document.getElementById("project-list");
+      listEl.innerHTML = "";
+
+      for (const p of PROJECTS) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const secUrl = p.secondary
+          ? (typeof p.secondary.url === "string" ? p.secondary.url : p.secondary.url[lang])
+          : null;
+
+        const highlightsHtml = (p.highlights?.[lang] || [])
+          .map(item => `<li>${item}</li>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-meta">
+            <span class="tag">${p.status[lang]}</span>
+            <span class="tag-muted">${p.meta[lang]}</span>
+          </div>
+          <h2>${p.title[lang]}</h2>
+          <p>${p.desc[lang]}</p>
+          ${highlightsHtml ? `<ul class="highlights">${highlightsHtml}</ul>` : ""}
+          <div class="actions">
+            <a class="btn btn-primary" href="${p.primary.url}" target="_blank" rel="noopener noreferrer">${p.primary.label[lang]} →</a>
+            ${secUrl ? `<a class="btn btn-secondary" href="${secUrl}" target="_blank" rel="noopener noreferrer">${p.secondary.label[lang]}</a>` : ""}
+          </div>
+        `;
+        listEl.appendChild(card);
+      }
+    }
+
+    document.getElementById("btn-ko").addEventListener("click", () => {
+      try { localStorage.setItem("silver_guide_hub_lang", "ko"); } catch (_) {}
+      render("ko");
+    });
+    document.getElementById("btn-en").addEventListener("click", () => {
+      try { localStorage.setItem("silver_guide_hub_lang", "en"); } catch (_) {}
+      render("en");
+    });
+
+    render(detectInitialLang());
+  </script>
+</body>
+</html>
